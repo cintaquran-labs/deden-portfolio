@@ -1,0 +1,16 @@
+# Local dev / OS artifacts
+server.ps1
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Firebase local cache
+.firebase/
+firebase-debug.log
+.firebaserc
