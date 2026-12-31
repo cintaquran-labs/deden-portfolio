@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deden Muhammad Ramdan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep: #0e0c0a;
+      --bg-surface: rgba(24, 20, 17, 0.72);
+      --bg-card: rgba(28, 24, 20, 0.62);
+      --accent: #ff5a1f;
+      --accent-soft: #ff7a45;
+      --accent-hover: #ff6e3a;
+      --text: #f7f4f0;
+      --text-muted: rgba(247, 244, 240, 0.72);
+      --text-subtle: rgba(247, 244, 240, 0.52);
+      --hairline: rgba(255, 240, 224, 0.12);
+      --max-w: 1280px;
+      --pad-x: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      width: 100%;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(120, 48, 20, 0.18), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 65%, rgba(105, 42, 18, 0.14), transparent 65%),
+        linear-gradient(180deg, #0d0b0a 0%, #14110f 45%, #110f0d 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Full-viewport scroll animation background */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+
+    /* Subtle dark warm tint over canvas so text stays crisp without hiding the animation */
+    .canvas-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 45%, rgba(14, 12, 10, 0.14) 0%, rgba(14, 12, 10, 0.62) 100%),
+        linear-gradient(180deg, rgba(16, 13, 11, 0.22) 0%, rgba(16, 13, 11, 0.42) 60%, rgba(14, 12, 10, 0.72) 100%);
+    }
+
+    /* Content layer floating directly over the scroll animation */
+    .page-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    .legible {
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 1.5rem 0;
+      background: transparent;
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      padding: 0.95rem 0;
+      background: rgba(16, 13, 11, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2.25rem);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(247, 244, 240, 0.88);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Pill Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.38rem 0.38rem 0.38rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .pill-btn--light {
+      background: #ffffff;
+      color: #12100e;
+    }
+
+    .pill-btn--light .pill-icon {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pill-btn--accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pill-btn--accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .pill-btn--accent .pill-icon {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .pill-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .pill-btn:hover .pill-icon {
+      transform: translateX(2px);
+    }
+
+    /* Shared section spacing and headers */
+    .section {
+      padding: clamp(4.5rem, 10vh, 7.5rem) 0;
+      background: transparent;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-eyebrow {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .section-subtext {
+      font-size: clamp(0.96rem, 1.3vw, 1.1rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-top: 0.9rem;
+    }
+
+    .section-head-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(2.75rem, 6vh, 4rem);
+    }
+
+    .section-head-center .section-subtext {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Section 1: Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 7.5rem;
+      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+      background: transparent;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4rem);
+      margin-top: auto;
+      margin-bottom: auto;
+      padding: clamp(2rem, 6vh, 4rem) 0;
+    }
+
+    .hero-eyebrow {
+      font-size: clamp(1rem, 1.5vw, 1.35rem);
+      font-weight: 500;
+      color: rgba(247, 244, 240, 0.92);
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .hero-aside {
+      max-width: 310px;
+      justify-self: end;
+    }
+
+    .hero-aside-title {
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .hero-aside-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .hero-services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .service-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .service-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(247, 244, 240, 0.92);
+    }
+
+    /* Section 2: Trusted Brands Strip */
+    .brands-section {
+      padding: clamp(2.8rem, 6vh, 4.5rem) 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(18, 15, 13, 0.34);
+    }
+
+    .brands-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .brands-label {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      max-width: 170px;
+      flex-shrink: 0;
+    }
+
+    .brands-list {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      min-width: 280px;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      flex-wrap: wrap;
+    }
+
+    .brand-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      opacity: 0.92;
+    }
+
+    .brand-item svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Section 3: Behind the Designs / 4 Portrait Cards */
+    .designs-section {
+      padding: clamp(4.5rem, 10vh, 8rem) 0;
+      background: transparent;
+    }
+
+    .designs-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+      margin-bottom: clamp(3rem, 7vh, 4.5rem);
+    }
+
+    .designs-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      padding-top: 1.75rem;
+    }
+
+    .designs-lead {
+      font-size: clamp(1.1rem, 1.75vw, 1.38rem);
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: rgba(247, 244, 240, 0.95);
+    }
+
+    .designs-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .designs-cta-note {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-subtle);
+      max-width: 190px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: rgba(28, 24, 20, 0.45);
+      border: 1px solid var(--hairline);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Section 4: Client Feedback */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.1rem, 2vw, 1.65rem);
+    }
+
+    .feedback-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: clamp(1.6rem, 2.5vw, 2.15rem);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .feedback-card:hover {
+      border-color: rgba(255, 90, 31, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .feedback-stars {
+      display: flex;
+      gap: 0.25rem;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .feedback-quote {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(247, 244, 240, 0.9);
+    }
+
+    .feedback-author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 90, 31, 0.3), rgba(255, 90, 31, 0.08));
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .author-role {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 0.12rem;
+    }
+
+    /* Section 5: Centered Name in 2 Lines + Centered Portrait (no boxed background) */
+    .signature-section {
+      padding: clamp(5rem, 12vh, 8.5rem) 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signature-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .signature-name {
+      font-size: clamp(2.8rem, 8.5vw, 7.6rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .signature-name span {
+      display: block;
+    }
+
+    .signature-name .accent-line {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+    }
+
+    .signature-portrait {
+      width: min(320px, 68vw);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      z-index: 1;
+      margin: clamp(-4.5rem, -6vw, -2rem) auto clamp(-2.5rem, -3vw, -1rem);
+      background: transparent;
+      mask-image: radial-gradient(ellipse 74% 80% at 50% 48%, #000 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 74% 80% at 50% 48%, #000 58%, transparent 100%);
+    }
+
+    .signature-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .signature-caption {
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Section 6: Skills, Technical Skills, Hobbies & Availability (Ref 1) */
+    .skills-rings {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 2rem);
+      margin-bottom: clamp(3rem, 6vh, 4.25rem);
+    }
+
+    .ring-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 6;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+
+    .ring-badge {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(28, 22, 18, 0.85);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .ring-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .skills-lower {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .mini-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .tech-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: linear-gradient(135deg, #ff5a1f 0%, #ff7a45 100%);
+      border-radius: 18px;
+      padding: 1.35rem 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .tech-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.75rem;
+      color: #120e0b;
+    }
+
+    .tech-item + .tech-item {
+      border-left: 1px solid rgba(18, 14, 11, 0.28);
+    }
+
+    .tech-item span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hobbies-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      flex-wrap: wrap;
+    }
+
+    .hobby-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .hobby-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .availability-box {
+      background: var(--bg-card);
+      border: 1.5px dashed rgba(255, 90, 31, 0.55);
+      border-radius: 20px;
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin-bottom: 1.5rem;
+    }
+
+    .availability-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(255, 90, 31, 0.14);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .availability-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .availability-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .quick-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .quick-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .quick-info-item .qi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 90, 31, 0.4);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Section 7: Creative Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .process-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .process-card:hover {
+      border-color: rgba(255, 90, 31, 0.42);
+      transform: translateY(-3px);
+    }
+
+    .process-step {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.1rem;
+    }
+
+    .process-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .process-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* Section 8: Get in Touch (Ref 2) */
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(5rem, 12vh, 8.5rem) 0;
+      background:
+        radial-gradient(ellipse 48% 65% at 10% 35%, rgba(255, 90, 31, 0.16), transparent 70%),
+        radial-gradient(ellipse 35% 45% at 92% 70%, rgba(168, 56, 20, 0.18), transparent 70%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      margin-bottom: 2.25rem;
+    }
+
+    .dot-matrix {
+      width: 260px;
+      height: 112px;
+      background-image: radial-gradient(rgba(255, 240, 224, 0.28) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      opacity: 0.7;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 90, 31, 0.12);
+      border: 1px solid rgba(255, 90, 31, 0.28);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .contact-label {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.28rem;
+    }
+
+    .contact-value {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .contact-value:hover {
+      color: var(--accent);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f7f4f0;
+      color: #14110f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--hairline);
+      background: rgba(15, 12, 10, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 2.25rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .skills-rings {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feedback-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-main,
+      .designs-header,
+      .skills-lower,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-aside {
+        justify-self: start;
+      }
+
+      .hero-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .designs-right {
+        padding-top: 0;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dot-matrix {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-services,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      .skills-rings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tech-bar {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .tech-item + .tech-item {
+        border-left: none;
+        border-top: 1px solid rgba(18, 14, 11, 0.22);
+        padding-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed scroll-driven animation canvas -->
+  <canvas id="canvas"></canvas>
+  <div class="canvas-tint" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand legible">Folioblox</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#home" class="legible">Home</a></li>
+          <li><a href="#about" class="legible">About</a></li>
+          <li><a href="#projects" class="legible">Projects</a></li>
+          <li><a href="#skills" class="legible">Skills</a></li>
+        </ul>
+        <a href="#contact" class="pill-btn pill-btn--light">
+          <span>Get in touch</span>
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (scroll animation maps 0 → 100% from top to end of footer) -->
+  <main class="page-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-main">
+        <div>
+          <p class="hero-eyebrow legible">Hey, I'm</p>
+          <h1 class="hero-title legible">DEDEN<br />MUHAMMAD<br />RAMDAN</h1>
+        </div>
+        <div class="hero-aside">
+          <h2 class="hero-aside-title legible">Great design should feel invisible.</h2>
+          <p class="hero-aside-text legible">
+            From logo to language, I build brands that connect and convert.
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-services">
+          <div class="service-item">
+            <span class="service-num legible">#01</span>
+            <span class="service-label legible">Brand Strategy</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num legible">#02</span>
+            <span class="service-label legible">Brand Identity Design</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num legible">#03</span>
+            <span class="service-label legible">Packaging Design</span>
+          </div>
+          <div class="service-item">
+            <span class="service-num legible">#04</span>
+            <span class="service-label legible">Creative Direction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Brands -->
+    <section class="brands-section" aria-label="Trusted brands">
+      <div class="container brands-inner reveal">
+        <p class="brands-label legible">Trusted by Brands I've Helped Shape</p>
+        <div class="brands-list">
+          <div class="brand-item legible">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+            <span>Supa Blox</span>
+          </div>
+          <div class="brand-item legible">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 4h14l-5 8 5 8H5l5-8-5-8z"></path>
+            </svg>
+            <span>Hype Blox</span>
+          </div>
+          <div class="brand-item legible">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"></path>
+            </svg>
+            <span>Frame Blox</span>
+          </div>
+          <div class="brand-item legible">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="12" r="6" fill="currentColor"></circle>
+              <circle cx="15.5" cy="12" r="5" stroke="currentColor" stroke-width="2"></circle>
+            </svg>
+            <span>Ultra Blox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Behind the Designs & 4 Portrait Cards -->
+    <section id="about" class="designs-section">
+      <div class="container">
+        <div class="designs-header reveal">
+          <div>
+            <p class="section-eyebrow legible">Behind the Designs</p>
+            <h2 class="section-title legible">
+              Shaping Experiences That Make Life Simpler
+            </h2>
+          </div>
+
+          <div class="designs-right">
+            <p class="designs-lead legible">
+              I'm a creative director focused on building bold identities, clear visuals, and intuitive experiences that solve real-world problems.
+            </p>
+            <div class="designs-cta-row">
+              <p class="designs-cta-note legible">Let's Build Something Meaningful Together</p>
+              <a href="#contact" class="pill-btn pill-btn--accent">
+                <span>Get in touch</span>
+                <span class="pill-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="cards-grid reveal">
+          <article class="project-card">
+            <img src="assets/project-1.jpg?v=3" alt="Deden Muhammad Ramdan portrait in white ihram wrap" loading="lazy" />
+          </article>
+          <article class="project-card">
+            <img src="assets/project-2.jpg?v=3" alt="Deden Muhammad Ramdan portrait in peci, sunglasses, and keffiyeh scarf" loading="lazy" />
+          </article>
+          <article class="project-card">
+            <img src="assets/project-3.jpg?v=3" alt="Deden Muhammad Ramdan portrait in black suit and white shirt" loading="lazy" />
+          </article>
+          <article class="project-card">
+            <img src="assets/project-4.jpg?v=1" alt="Deden Muhammad Ramdan portrait in white shirt and blue tie" loading="lazy" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Section 1: Client Feedback -->
+    <section id="feedback" class="section">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <p class="section-eyebrow legible">Client Feedback</p>
+          <h2 class="section-title legible">Words From People I've Worked With</h2>
+          <p class="section-subtext legible">
+            Every collaboration is built on clarity, trust, and craftsmanship that leaves a lasting impression.
+          </p>
+        </div>
+
+        <div class="feedback-grid reveal">
+          <article class="feedback-card">
+            <div>
+              <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="feedback-quote">
+                "Deden transformed our vision into a cohesive brand identity that immediately elevated how clients perceive us. Thoughtful, sharp, and effortless to collaborate with."
+              </p>
+            </div>
+            <div class="feedback-author">
+              <div class="author-avatar">AR</div>
+              <div>
+                <div class="author-name">Arief Rahman</div>
+                <div class="author-role">Founder, Supa Blox</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feedback-card">
+            <div>
+              <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="feedback-quote">
+                "From direction to final delivery, every visual detail felt intentional. Our campaign engagement doubled within the first month after launching the new look."
+              </p>
+            </div>
+            <div class="feedback-author">
+              <div class="author-avatar">NK</div>
+              <div>
+                <div class="author-name">Nadia Kusuma</div>
+                <div class="author-role">Marketing Lead, Hype Blox</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feedback-card">
+            <div>
+              <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="feedback-quote">
+                "Rarely do you find someone who balances creative storytelling with real business instinct. Deden delivers calm leadership and standout design every single time."
+              </p>
+            </div>
+            <div class="feedback-author">
+              <div class="author-avatar">BP</div>
+              <div>
+                <div class="author-name">Bima Pratama</div>
+                <div class="author-role">Product Director, Frame Blox</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Section 2: Name in Two Lines + Centered Image (No Background Box) -->
+    <section class="section signature-section" aria-label="Featured Portrait">
+      <div class="container">
+        <div class="signature-stage reveal">
+          <h2 class="signature-name legible">
+            <span>DEDEN MUHAMMAD</span>
+            <span class="accent-line">RAMDAN</span>
+          </h2>
+          <div class="signature-portrait">
+            <img src="assets/project-3.jpg?v=3" alt="Deden Muhammad Ramdan centered portrait" loading="lazy" />
+          </div>
+          <p class="signature-caption legible">Creative Director &bull; Brand Builder &bull; Visual Storyteller</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Section 3: Software Skills, Technical Skills, Hobbies & Availability (Reference 1) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <p class="section-eyebrow legible">Capabilities &amp; Craft</p>
+          <h2 class="section-title legible">Software Skills</h2>
+          <p class="section-subtext legible">
+            The creative tools, core disciplines, and everyday inspirations behind my work.
+          </p>
+        </div>
+
+        <div class="skills-rings reveal">
+          <div class="ring-item">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-progress" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="30"></circle>
+              </svg>
+              <div class="ring-badge">Ai</div>
+            </div>
+            <span class="ring-label">Adobe<br />Illustrator</span>
+          </div>
+
+          <div class="ring-item">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-progress" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="22"></circle>
+              </svg>
+              <div class="ring-badge">Ps</div>
+            </div>
+            <span class="ring-label">Adobe<br />Photoshop</span>
+          </div>
+
+          <div class="ring-item">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-progress" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="52"></circle>
+              </svg>
+              <div class="ring-badge">Ae</div>
+            </div>
+            <span class="ring-label">Adobe<br />After Effects</span>
+          </div>
+
+          <div class="ring-item">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-progress" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="42"></circle>
+              </svg>
+              <div class="ring-badge">Pr</div>
+            </div>
+            <span class="ring-label">Adobe<br />Premiere Pro</span>
+          </div>
+
+          <div class="ring-item">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="ring-progress" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="78"></circle>
+              </svg>
+              <div class="ring-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="13" cy="14" r="5"></circle>
+                  <circle cx="13" cy="14" r="1.8" fill="currentColor"></circle>
+                  <path d="M5 10l6 1M9 6l4 3"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="ring-label">Blender<br />3D</span>
+          </div>
+        </div>
+
+        <div class="skills-lower reveal">
+          <div>
+            <h3 class="mini-heading">Technical Skills</h3>
+            <div class="tech-bar">
+              <div class="tech-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+                <span>Graphic<br />Design</span>
+              </div>
+              <div class="tech-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h14l-5 8 5 8H5l5-8-5-8z"></path>
+                </svg>
+                <span>Motion<br />Graphics</span>
+              </div>
+              <div class="tech-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M7 4v16M17 4v16M2 12h20"></path>
+                </svg>
+                <span>Video<br />Editing</span>
+              </div>
+            </div>
+
+            <h3 class="mini-heading">Hobbies</h3>
+            <div class="hobbies-row">
+              <div class="hobby-item">
+                <div class="hobby-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                    <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+                  </svg>
+                </div>
+                <span>Game</span>
+              </div>
+              <div class="hobby-item">
+                <div class="hobby-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                </div>
+                <span>Music</span>
+              </div>
+              <div class="hobby-item">
+                <div class="hobby-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="15" height="11" rx="2"></rect>
+                    <path d="M17 11l5-3v9l-5-3z"></path>
+                  </svg>
+                </div>
+                <span>Movie</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="availability-box">
+              <div class="availability-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="availability-title">Available</div>
+                <div class="availability-sub">Freelance | Remote | Contract</div>
+              </div>
+            </div>
+
+            <div class="quick-info-list">
+              <div class="quick-info-item">
+                <span class="qi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+                </span>
+                <span>hello@dedenramdan.com</span>
+              </div>
+              <div class="quick-info-item">
+                <span class="qi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span>Indonesia</span>
+              </div>
+              <div class="quick-info-item">
+                <span class="qi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <span>@dedenmuhammadramdan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Section 4: Creative Process -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <p class="section-eyebrow legible">How I Work</p>
+          <h2 class="section-title legible">From Concept to Final Frame</h2>
+          <p class="section-subtext legible">
+            A structured yet flexible creative process designed to keep projects clear, fast, and impactful.
+          </p>
+        </div>
+
+        <div class="process-grid reveal">
+          <article class="process-card">
+            <div class="process-step">01 / DISCOVER</div>
+            <h3 class="process-name">Research &amp; Clarity</h3>
+            <p class="process-desc">Understanding your brand, audience, and goals to establish a sharp creative direction.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-step">02 / CONCEPT</div>
+            <h3 class="process-name">Visual Strategy</h3>
+            <p class="process-desc">Exploring moodboards, typography, motion tone, and storytelling angles before production.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-step">03 / CRAFT</div>
+            <h3 class="process-name">Design &amp; Motion</h3>
+            <p class="process-desc">Executing high-precision identity systems, graphics, video edits, and 3D visual assets.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-step">04 / DELIVER</div>
+            <h3 class="process-name">Launch &amp; Refine</h3>
+            <p class="process-desc">Finalizing responsive deliverables and supporting rollout so your brand shines everywhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section: Get in touch. (Reference 2) -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid reveal">
+        <div>
+          <p class="section-eyebrow legible">Start a Conversation</p>
+          <h2 class="contact-heading legible">Get in<br />touch.</h2>
+          <div class="dot-matrix" aria-hidden="true"></div>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Address</div>
+              <p class="contact-value">Bandung, West Java<br />Indonesia</p>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <a href="tel:+6281200000000" class="contact-value">+62 812 0000 0000</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Mail</div>
+              <a href="mailto:hello@dedenramdan.com" class="contact-value">hello@dedenramdan.com</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"></path>
+                <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Follow Us</div>
+              <div class="social-row">
+                <a href="#" class="social-btn" aria-label="LinkedIn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.07 12.11 17.07 13.6V19.5H20.44V13.02Z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="social-btn" aria-label="X / Twitter">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="social-btn" aria-label="Instagram">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (scroll animation finishes exactly here) -->
+    <footer class="footer" id="footer">
+      <div class="container footer-inner">
+        <a href="#home" class="brand">Folioblox</a>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2026 Deden Muhammad Ramdan. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 192;
+      const FRAME_PATH = (index) =>
+        `frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const navbar = document.getElementById('navbar');
+      const footer = document.getElementById('footer');
+
+      const frames = new Array(FRAME_COUNT);
+      const loaded = new Array(FRAME_COUNT).fill(false);
+
+      let targetFrame = 0;
+      let currentFrame = 0;
+      let lastDrawnIndex = -1;
+      let lastTime = performance.now();
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+        canvas.width = Math.round(viewportWidth * dpr);
+        canvas.height = Math.round(viewportHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        lastDrawnIndex = -1;
+        drawFrame(Math.round(currentFrame));
+        updateTarget();
+      }
+
+      function findNearestLoaded(index) {
+        if (loaded[index]) return index;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (index - offset >= 0 && loaded[index - offset]) return index - offset;
+          if (index + offset < FRAME_COUNT && loaded[index + offset]) return index + offset;
+        }
+        return -1;
+      }
+
+      function drawFrame(index) {
+        const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
+        const drawIndex = findNearestLoaded(clamped);
+        if (drawIndex === -1 || drawIndex === lastDrawnIndex) return;
+
+        const img = frames[drawIndex];
+        if (!img || !img.naturalWidth || !img.naturalHeight) return;
+
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const viewRatio = viewportWidth / viewportHeight;
+
+        let drawW, drawH, offsetX, offsetY;
+        if (viewRatio > imgRatio) {
+          drawW = viewportWidth;
+          drawH = viewportWidth / imgRatio;
+          offsetX = 0;
+          offsetY = (viewportHeight - drawH) * 0.5;
+        } else {
+          drawH = viewportHeight;
+          drawW = viewportHeight * imgRatio;
+          offsetX = (viewportWidth - drawW) * 0.5;
+          offsetY = 0;
+        }
+
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        lastDrawnIndex = drawIndex;
+      }
+
+      function updateTarget() {
+        // Cut scroll animation cleanly at the exact bottom of the footer
+        const footerBottom = footer
+          ? footer.getBoundingClientRect().bottom + window.scrollY
+          : document.documentElement.scrollHeight;
+        const maxScroll = Math.max(1, footerBottom - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        targetFrame = progress * (FRAME_COUNT - 1);
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
+      }
+
+      function render(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        const ease = 1 - Math.exp(-dt * 12);
+        currentFrame += (targetFrame - currentFrame) * ease;
+
+        if (Math.abs(targetFrame - currentFrame) < 0.01) {
+          currentFrame = targetFrame;
+        }
+
+        drawFrame(Math.round(currentFrame));
+        requestAnimationFrame(render);
+      }
+
+      function loadFrame(index) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          loaded[index] = true;
+          if (index === 0 || Math.round(currentFrame) === index || lastDrawnIndex === -1) {
+            lastDrawnIndex = -1;
+            drawFrame(Math.round(currentFrame));
+          }
+        };
+        img.src = FRAME_PATH(index + 1);
+        frames[index] = img;
+      }
+
+      function preloadAll() {
+        loadFrame(0);
+        for (let i = 1; i < FRAME_COUNT; i++) {
+          loadFrame(i);
+        }
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => updateTarget()).observe(document.body);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('scroll', updateTarget, { passive: true });
+      window.addEventListener('load', updateTarget, { passive: true });
+
+      resize();
+      updateTarget();
+      preloadAll();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
